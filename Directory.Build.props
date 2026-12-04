@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true' or '$(CI)' == 'true'">
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+  <PropertyGroup Label="NuGet">
+    <Authors>KAJAR LABORATORIES</Authors>
+    <Company>KAJAR LABORATORIES</Company>
+    <Copyright>Copyright (c) 2026 KAJAR LABORATORIES</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/KAJARLABORATORIES/libframework-native</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/KAJARLABORATORIES/libframework-native</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+</Project>
