@@ -14,11 +14,33 @@ Prebuilt native C/C++ libraries and opaque C99 ABI shims packaged per Runtime Id
 - `linux-x64`
 - `osx-arm64`
 
-## Planned Packages
+## Packages
 
-| Package ID | Native Library | Contents |
-| :--- | :--- | :--- |
-| `kajarlabs.Framework.NativeLibraries.Audio` | `kl_audio` (`kl_audio.dll`, `libkl_audio.so`, `libkl_audio.dylib`) | `miniaudio` + `stb_vorbis` + opaque C99 shim |
+| Package ID | Native Library | Release Tag | Contents |
+| :--- | :--- | :--- | :--- |
+| `kajarlabs.Framework.NativeLibraries.Audio` | `kl_audio` (`kl_audio.dll`, `libkl_audio.so`, `libkl_audio.dylib`) | `audio/v*` | `miniaudio` (`0.11.26`) + `stb_vorbis` (`1.25`) + opaque C99 shim (`ABI v1`) |
+
+## Building & Testing Locally
+
+```bash
+# Configure and build Release
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+
+# Run native C smoke tests
+ctest --test-dir build -C Release --output-on-failure
+
+# Verify exported ABI symbols (zero leaked third-party symbols)
+bash scripts/verify-exports.sh <win-x64|linux-x64|osx-arm64> <path-to-kl_audio-binary>
+```
+
+## Releasing
+
+Each native package uses its own SemVer tag prefix so subsystems can release independently:
+
+1. Ensure the `NUGET_API_KEY` repository secret is configured.
+2. Push a tag matching `audio/v<semver>` (for example, `audio/v0.1.0`).
+3. GitHub Actions builds, tests, and verifies exports across `win-x64`, `linux-x64`, and `osx-arm64`, packs `kajarlabs.Framework.NativeLibraries.Audio.<semver>.nupkg`, attaches it to a GitHub Release, and publishes it to NuGet.org.
 
 ## License
 
