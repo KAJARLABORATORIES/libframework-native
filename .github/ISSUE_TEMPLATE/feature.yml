@@ -1,0 +1,17 @@
+name: Feature or task
+description: Propose a new native shim, vendored library, or packaging/CI task
+title: ""
+labels: [feature]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What should be built or changed and why.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & acceptance criteria
+      description: Exported C99 ABI expectations, RID coverage, tests, and NuGet packaging requirements.

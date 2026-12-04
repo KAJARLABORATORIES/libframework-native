@@ -1,0 +1,45 @@
+- name: breaking-change
+  color: 'b60205'
+  description: Incompatible change to an exported native ABI
+- name: feature
+  color: '0e8a16'
+  description: New functionality
+- name: fix
+  color: 'd93f0b'
+  description: Bug fix
+- name: docs
+  color: '0075ca'
+  description: Documentation only
+- name: ci
+  color: '5319e7'
+  description: Build, CI or release pipeline
+- name: chore
+  color: 'c5def5'
+  description: Maintenance with no user-facing change
+- name: dependencies
+  color: '0366d6'
+  description: Upstream native library or tool updates
+- name: skip-changelog
+  color: 'eeeeee'
+  description: Exclude from release notes
+- name: decision
+  color: 'f9d0c4'
+  description: A design decision to make and record before implementation
+- name: area:audio
+  color: 'bfd4f2'
+  description: kl_audio (miniaudio, stb_vorbis, audio shim)
+- name: area:ffmpeg
+  color: 'bfd4f2'
+  description: FFmpeg video/audio native packaging
+- name: area:shaders
+  color: 'bfd4f2'
+  description: Shader translation native libraries (e.g. SDL_shadercross)
+- name: area:abi
+  color: 'bfd4f2'
+  description: C99 ABI headers, symbol exports, and NativeAOT interop contract
+- name: area:build
+  color: 'bfd4f2'
+  description: CMake, multi-RID builds, NuGet packaging, CI
+- name: area:testing
+  color: 'bfd4f2'
+  description: Native C smoke tests and verification

@@ -1,0 +1,22 @@
+name: Bug report
+description: Report a native crash, ABI mismatch, or build regression
+title: "[Bug]: "
+labels: [fix]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Clear description of what is broken.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps, C/C# snippet, or failing test to reproduce the issue.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Target RID (win-x64, linux-x64, osx-arm64), compiler/toolchain, and relevant context.
