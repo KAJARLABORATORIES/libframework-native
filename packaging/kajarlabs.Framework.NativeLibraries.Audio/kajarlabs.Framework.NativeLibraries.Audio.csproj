@@ -10,14 +10,9 @@
 
     <PackageId>kajarlabs.Framework.NativeLibraries.Audio</PackageId>
     <Version Condition="'$(PackageVersion)' == ''">0.1.0</Version>
-    <Authors>KAJAR LABS</Authors>
-    <Company>KAJAR LABS</Company>
     <Description>Prebuilt native kl_audio shared libraries (miniaudio + stb_vorbis + opaque C99 ABI shim) for win-x64, linux-x64, and osx-arm64 consumed by kajarlabs.Framework.</Description>
     <PackageTags>kajarlabs;framework;audio;miniaudio;vorbis;native;aot;gamedev</PackageTags>
     <PackageLicenseExpression>MIT AND MIT-0</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/KAJARLABORATORIES/libframework-native</PackageProjectUrl>
-    <RepositoryUrl>https://github.com/KAJARLABORATORIES/libframework-native.git</RepositoryUrl>
-    <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
 
     <NativeStagingDir Condition="'$(NativeStagingDir)' == ''">$(MSBuildThisFileDirectory)..\..\staging</NativeStagingDir>
