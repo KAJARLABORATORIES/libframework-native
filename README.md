@@ -36,11 +36,11 @@ bash scripts/verify-exports.sh <win-x64|linux-x64|osx-arm64> <path-to-kl_audio-b
 
 ## Releasing
 
-Each native package uses its own SemVer tag prefix so subsystems can release independently:
+Each native package uses its own SemVer tag prefix so subsystems can release independently via NuGet.org **OIDC Trusted Publishing** (no static API keys):
 
-1. Ensure the `NUGET_API_KEY` repository secret is configured.
+1. Ensure the organization variable `NUGET_USER` is configured and a NuGet.org Trusted Publishing policy matches `KAJARLABORATORIES/libframework-native`, workflow `release.yml`, and environment `nuget-release`.
 2. Push a tag matching `audio/v<semver>` (for example, `audio/v0.1.0`).
-3. GitHub Actions builds, tests, and verifies exports across `win-x64`, `linux-x64`, and `osx-arm64`, packs `kajarlabs.Framework.NativeLibraries.Audio.<semver>.nupkg`, attaches it to a GitHub Release, and publishes it to NuGet.org.
+3. GitHub Actions builds, tests, and verifies exports across `win-x64`, `linux-x64`, and `osx-arm64`, packs `kajarlabs.Framework.NativeLibraries.Audio.<semver>.nupkg`, attaches it to a GitHub Release, and publishes it to NuGet.org using `NuGet/login`.
 
 ## License
 

@@ -6,7 +6,7 @@ on:
       - 'audio/v*'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -68,6 +68,10 @@ jobs:
     name: Pack & Publish kajarlabs.Framework.NativeLibraries.Audio
     needs: build-audio
     runs-on: ubuntu-latest
+    environment: nuget-release
+    permissions:
+      contents: write
+      id-token: write
     timeout-minutes: 15
     defaults:
       run:
@@ -127,15 +131,15 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" "$NUPKG_PATH" --verify-tag --generate-notes
 
+      - name: NuGet Login (OIDC Trusted Publishing)
+        id: nuget-login
+        uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        with:
+          user: ${{ vars.NUGET_USER }}
+
       - name: Push NuGet package to NuGet.org
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         run: |
-          if [[ -z "$NUGET_API_KEY" ]]; then
-            echo "ERROR: Repository secret NUGET_API_KEY is not configured." >&2
-            exit 1
-          fi
           dotnet nuget push "$NUPKG_PATH" \
             --source https://api.nuget.org/v3/index.json \
-            --api-key "$NUGET_API_KEY" \
+            --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
             --skip-duplicate
