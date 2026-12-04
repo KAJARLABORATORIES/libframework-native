@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <IncludeSymbols>false</IncludeSymbols>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <IsPackable>true</IsPackable>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+
+    <PackageId>kajarlabs.Framework.NativeLibraries.Audio</PackageId>
+    <Version Condition="'$(PackageVersion)' == ''">0.1.0</Version>
+    <Authors>KAJAR LABS</Authors>
+    <Company>KAJAR LABS</Company>
+    <Description>Prebuilt native kl_audio shared libraries (miniaudio + stb_vorbis + opaque C99 ABI shim) for win-x64, linux-x64, and osx-arm64 consumed by kajarlabs.Framework.</Description>
+    <PackageTags>kajarlabs;framework;audio;miniaudio;vorbis;native;aot;gamedev</PackageTags>
+    <PackageLicenseExpression>MIT AND MIT-0</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/KAJARLABORATORIES/libframework-native</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/KAJARLABORATORIES/libframework-native.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+
+    <NativeStagingDir Condition="'$(NativeStagingDir)' == ''">$(MSBuildThisFileDirectory)..\..\staging</NativeStagingDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="" />
+
+    <None Include="$(NativeStagingDir)\runtimes\win-x64\native\kl_audio.dll"
+          Pack="true"
+          PackagePath="runtimes/win-x64/native"
+          Link="runtimes\win-x64\native\kl_audio.dll" />
+    <None Include="$(NativeStagingDir)\runtimes\linux-x64\native\libkl_audio.so"
+          Pack="true"
+          PackagePath="runtimes/linux-x64/native"
+          Link="runtimes\linux-x64\native\libkl_audio.so" />
+    <None Include="$(NativeStagingDir)\runtimes\osx-arm64\native\libkl_audio.dylib"
+          Pack="true"
+          PackagePath="runtimes/osx-arm64/native"
+          Link="runtimes\osx-arm64\native\libkl_audio.dylib" />
+  </ItemGroup>
+
+  <Target Name="ValidateNativeBinariesBeforePack" BeforeTargets="GenerateNuspec">
+    <Error Condition="!Exists('$(NativeStagingDir)\runtimes\win-x64\native\kl_audio.dll')"
+           Text="Missing staged binary: $(NativeStagingDir)\runtimes\win-x64\native\kl_audio.dll" />
+    <Error Condition="!Exists('$(NativeStagingDir)\runtimes\linux-x64\native\libkl_audio.so')"
+           Text="Missing staged binary: $(NativeStagingDir)\runtimes\linux-x64\native\libkl_audio.so" />
+    <Error Condition="!Exists('$(NativeStagingDir)\runtimes\osx-arm64\native\libkl_audio.dylib')"
+           Text="Missing staged binary: $(NativeStagingDir)\runtimes\osx-arm64\native\libkl_audio.dylib" />
+  </Target>
+</Project>
