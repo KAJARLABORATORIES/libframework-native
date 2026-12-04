@@ -455,9 +455,10 @@ KL_AUDIO_API kl_audio_result kl_audio_engine_create(
 
     res = ma_engine_init(&cfg, &eng->engine);
     if (res != MA_SUCCESS) {
+        int32_t is_no_device = eng->no_device;
         ma_mutex_uninit(&eng->mix_lock);
         free(eng);
-        return kl_map_ma_result(res, eng->no_device ? KL_AUDIO_ERR_BACKEND : KL_AUDIO_ERR_NO_DEVICE);
+        return kl_map_ma_result(res, is_no_device ? KL_AUDIO_ERR_BACKEND : KL_AUDIO_ERR_NO_DEVICE);
     }
 
     if (eng->no_device == 0) {
@@ -888,7 +889,9 @@ KL_AUDIO_API kl_audio_result kl_audio_track_seek_pcm(kl_audio_track* track, uint
         return KL_AUDIO_ERR_INVALID_ARG;
     }
 
+    ma_mutex_lock(&track->engine->mix_lock);
     res = ma_sound_seek_to_pcm_frame(&track->sound, (ma_uint64)frame_index);
+    ma_mutex_unlock(&track->engine->mix_lock);
     return kl_map_ma_result(res, KL_AUDIO_ERR_BACKEND);
 }
 
@@ -905,6 +908,8 @@ KL_AUDIO_API kl_audio_result kl_audio_track_get_cursor_state(
     if (track == NULL) {
         return KL_AUDIO_ERR_INVALID_ARG;
     }
+
+    ma_mutex_lock(&track->engine->mix_lock);
 
     if (out_frame != NULL) {
         if (ma_sound_get_cursor_in_pcm_frames(&track->sound, &cursor) == MA_SUCCESS) {
@@ -941,6 +946,8 @@ KL_AUDIO_API kl_audio_result kl_audio_track_get_cursor_state(
     if (out_at_end != NULL) {
         *out_at_end = ma_sound_at_end(&track->sound) ? 1 : 0;
     }
+
+    ma_mutex_unlock(&track->engine->mix_lock);
 
     return KL_AUDIO_OK;
 }
